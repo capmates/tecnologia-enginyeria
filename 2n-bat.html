@@ -3,54 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tecnologia i enginyeria II · Tecnologia i enginyeria I i II</title>
-<link rel="stylesheet" href="css/estil.css">
+<title>2n BAT · Tecnologia i enginyeria · Institut Escola Sant Pol de Mar</title>
+<script>
+(function () {
+  var V = ['basic', 'a', 'b', 'c', 'd', 'e', 'f'], d = V[0], s = null, m = /[?&]disseny=([a-z]+)/.exec(location.search);
+  try { s = localStorage.getItem('disseny'); } catch (e) {}
+  if (V.indexOf(s) >= 0) d = s;
+  if (m && V.indexOf(m[1]) >= 0) { d = m[1]; try { localStorage.setItem('disseny', d); } catch (e) {} }
+  location.replace('' + d + '/2n-bat.html' + location.hash);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=basic/2n-bat.html"></noscript>
 </head>
 <body>
-<header class="capcalera petita">
-  <nav class="menu" aria-label="Menú principal">
-    <a class="marca" href="index.html">Tecnologia i enginyeria</a>
-    <a class="enllac" href="index.html">Inici</a>
-    <a class="enllac" href="1r-bat.html">Tecnologia i enginyeria I (1r BAT)</a>
-    <a class="enllac" href="2n-bat.html" aria-current="page">Tecnologia i enginyeria II (2n BAT)</a>
-    <a class="enllac" href="presentacions/index.html">Presentacions</a>
-  </nav>
-  <div class="titol-pagina">
-    <h1>Tecnologia i enginyeria II</h1>
-      <p>2n BAT</p>
-  </div>
-</header>
-<main>
-  <h2 class="banda-grisa">2n BAT</h2>
-  <div class="contingut">
-    <p>Pàgina de Tecnologia i enginyeria II (2n BAT). Aquí tens les presentacions del curs; l'índex complet és a <a href="presentacions/index.html">Presentacions</a>.</p>
-    <h2>Presentacions</h2>
-    <ul class="targetes">
-      <li class="targeta">
-        <div class="cim"></div>
-        <div class="cos">
-          <h3>Corrent altern</h3>
-          <p><b>Curs:</b> 2n BAT</p>
-          <p><b>Tema:</b> Electricitat: corrent altern</p>
-          <p><b>Data:</b> <time datetime="2026-12-15">15 de desembre de 2026</time></p>
-        </div>
-        <a class="boto" href="presentacions/2n-bat/corrent-altern-v2.html">Obre la presentació</a>
-      </li>
-    </ul>
-  </div>
-</main>
-<footer class="peu">
-  <div class="interior">
-    <div>
-      <strong>Institut Escola Sant Pol de Mar</strong>
-      <p>Camp Balmanya, 08395 Sant Pol de Mar</p>
-    </div>
-    <div>
-      <p>admin.ie@iesantpol.cat</p>
-      <p>93 760 00 58</p>
-      <p>iesantpol.cat</p>
-    </div>
-  </div>
-</footer>
+<p><a href="basic/2n-bat.html">Tecnologia i enginyeria</a></p>
 </body>
 </html>

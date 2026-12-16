@@ -1,0 +1,50 @@
+/* Selector de disseny: barra fixa a dalt, comuna a tots els dissenys.
+   No hereta res del disseny (all:initial) i reserva el seu espai a <html>.
+   Compatible amb Chrome 79: sense flex-gap, sense inset, sense :is(). */
+html{padding-top:36px;scroll-padding-top:44px}
+html.sd-amagat{padding-top:0;scroll-padding-top:0}
+
+#sd,#sd *,#sd-mostra,#sd-mostra *{all:initial;box-sizing:border-box}
+#sd *,#sd-mostra *{font-family:inherit;font-size:inherit;line-height:inherit;color:inherit}
+
+#sd{position:fixed;top:0;left:0;right:0;z-index:2147483000;display:flex;align-items:stretch;height:36px;
+  background:#1d1f23;color:#b9bec7;border-bottom:1px solid #000;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:13px;line-height:1;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+html.sd-amagat #sd{display:none}
+
+#sd .sd-in{display:flex;align-items:stretch;flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;
+  white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#sd .sd-in::-webkit-scrollbar{display:none}
+#sd .sd-eti{display:flex;align-items:center;flex:0 0 auto;padding:0 10px 0 14px;color:#868c96;
+  letter-spacing:.04em;text-transform:uppercase;font-size:11px;font-weight:600}
+#sd .sd-op{display:flex;align-items:center;flex:0 0 auto;padding:0 12px;color:#b9bec7;text-decoration:none;
+  cursor:pointer;border-bottom:2px solid transparent;border-top:2px solid transparent;transition:color .12s,background-color .12s}
+#sd .sd-op:hover{color:#fff;background:#2a2d33}
+#sd .sd-op:focus{outline:2px solid #8ab4ff;outline-offset:-3px}
+#sd .sd-op[aria-current]{color:#fff;background:#2e3238;border-bottom-color:#e8eaed;font-weight:600}
+#sd .sd-l{display:inline-block;min-width:18px;height:18px;margin-right:7px;padding:0 4px;border:1px solid #4a4f57;
+  border-radius:3px;text-align:center;line-height:16px;font-size:11px;font-weight:600;color:#d5d9df}
+#sd .sd-op[aria-current] .sd-l{background:#e8eaed;border-color:#e8eaed;color:#1d1f23}
+
+#sd .sd-amaga{display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;cursor:pointer;
+  color:#868c96;font-size:16px;border-left:1px solid #33373d}
+#sd .sd-amaga:hover{color:#fff;background:#2a2d33}
+#sd .sd-amaga:focus{outline:2px solid #8ab4ff;outline-offset:-3px}
+
+#sd-mostra{display:none;position:fixed;right:12px;bottom:12px;z-index:2147483000;cursor:pointer;
+  padding:8px 12px;border-radius:999px;background:#1d1f23;color:#e8eaed;opacity:.85;
+  box-shadow:0 2px 10px rgba(0,0,0,.25);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:12px;line-height:1}
+#sd-mostra:hover,#sd-mostra:focus{opacity:1}
+#sd-mostra:focus{outline:2px solid #8ab4ff;outline-offset:2px}
+html.sd-amagat #sd-mostra{display:block}
+
+@media (max-width:640px){
+  html{padding-top:42px}
+  #sd{height:42px;font-size:14px}
+  #sd .sd-eti{padding-left:12px}
+  #sd .sd-op{padding:0 13px}
+  #sd .sd-amaga{width:44px}
+}
+@media print{#sd,#sd-mostra{display:none!important}html{padding-top:0!important}}

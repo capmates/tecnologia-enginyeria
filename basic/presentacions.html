@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ca" data-disseny="basic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentacions · Tecnologia i enginyeria · Institut Escola Sant Pol de Mar</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="estil.css">
+<link rel="stylesheet" href="../comu/selector.css">
+<script src="../comu/selector.js"></script>
+</head>
+<body>
+<nav id="sd" aria-label="Selector de disseny de la web"><div class="sd-in"><span class="sd-eti">Disseny:</span><a class="sd-op" href="../basic/presentacions.html" data-d="basic" aria-current="true">Bàsic</a><a class="sd-op" href="../a/presentacions.html" data-d="a"><span class="sd-l">A</span>Oscil·loscopi</a><a class="sd-op" href="../b/presentacions.html" data-d="b"><span class="sd-l">B</span>Sala de control</a><a class="sd-op" href="../c/presentacions.html" data-d="c"><span class="sd-l">C</span>Plànol tècnic</a><a class="sd-op" href="../d/presentacions.html" data-d="d"><span class="sd-l">D</span>Taller</a><a class="sd-op" href="../e/presentacions.html" data-d="e"><span class="sd-l">E</span>Revista</a><a class="sd-op" href="../f/presentacions.html" data-d="f"><span class="sd-l">F</span>Manual tècnic</a></div><button class="sd-amaga" type="button" title="Amaga la barra de disseny" aria-label="Amaga la barra de disseny">×</button></nav><button id="sd-mostra" type="button" title="Mostra la barra de disseny">Disseny</button>
+<a class="salta" href="#contingut">Salta al contingut</a>
+<header class="cap"><div class="amp cap-in"><a class="marca" href="index.html"><b>Tecnologia i enginyeria</b><span>Institut Escola Sant Pol de Mar</span></a><nav class="menu" aria-label="Menú principal"><a href="index.html">Inici</a><a href="1r-bat.html">1r BAT</a><a href="2n-bat.html">2n BAT</a><a href="presentacions.html" aria-current="page" class="actiu">Presentacions</a></nav></div></header>
+<main id="contingut">
+<div class="amp"><nav class="molles" aria-label="Sou aquí"><a href="index.html">Inici</a><span aria-hidden="true">/</span><span aria-current="page">Presentacions</span></nav></div>
+<section class="cap-pag"><div class="amp">
+  <h1>Presentacions</h1>
+  <p class="lead">Totes les presentacions de classe, de la més recent a la més antiga. S'obren al navegador i es passen amb les fletxes del teclat o tocant la pantalla.</p>
+  <div class="filtre" role="group" aria-label="Filtra per curs"><button type="button" data-filtre="tots" aria-pressed="true">Tots</button><button type="button" data-filtre="1r-bat" aria-pressed="false">1r BAT</button><button type="button" data-filtre="2n-bat" aria-pressed="false">2n BAT</button></div>
+</div></section>
+<section class="sec sec-primera"><div class="amp"><div class="fitxes"><article class="fitxa" data-curs="2n-bat"><div class="fitxa-meta"><span class="eti eti-2n-bat">2n BAT</span><time datetime="2026-12-15">15 de desembre de 2026</time><span>34 diapositives</span></div><div class="fitxa-cos"><h3><a href="../presentacions/2n-bat/corrent-altern-v2.html">Corrent altern</a></h3><p class="resum">Circuits R, L, C · Potències · Sistemes trifàsics</p><p>De l&#x27;alternador als sistemes trifàsics: fasors, impedància, triangle de potències i correcció del factor de potència, amb simuladors i un repte final.</p><ol class="etapes"><li>Generació i valors</li><li>Fasors i complexos</li><li>Receptors R, L, C</li><li>Circuits RL, RC, RLC</li><li>Potències i cos φ</li><li>Sistemes trifàsics</li></ol><p class="fitxa-peu"><a class="boto" href="../presentacions/2n-bat/corrent-altern-v2.html">Obre la presentació <span class="fl" aria-hidden="true">→</span></a><span class="nota">Bloc: Sistemes elèctrics i electrònics</span></p></div></article><article class="fitxa aviat" data-curs="1r-bat"><div class="fitxa-meta"><span class="eti eti-1r-bat">1r BAT</span><span>Aviat</span></div><div class="fitxa-cos"><h3>Tecnologia i enginyeria I</h3><p>Encara no hi ha cap presentació d'aquest curs. S'hi afegiran a mesura que es facin servir a classe.</p><p class="fitxa-peu"><a class="boto alt" href="1r-bat.html">Veure el curs <span class="fl" aria-hidden="true">→</span></a></p></div></article></div></div></section>
+</main>
+<footer class="peu"><div class="amp peu-in"><div><b>Tecnologia i enginyeria I i II</b><span>Batxillerat · Curs 2026-2027</span></div><div><b>Institut Escola Sant Pol de Mar</b><span>Camp Balmanya, 08395 Sant Pol de Mar</span></div><div><a href="https://iesantpol.cat">iesantpol.cat</a></div></div></footer>
+<script>
+(function(){
+  var bs=document.querySelectorAll('[data-filtre]'), cs=document.querySelectorAll('[data-curs]');
+  for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){
+    var f=this.getAttribute('data-filtre');
+    for(var j=0;j<bs.length;j++){bs[j].setAttribute('aria-pressed',bs[j]===this?'true':'false');}
+    for(var k=0;k<cs.length;k++){cs[k].hidden=!(f==='tots'||cs[k].getAttribute('data-curs')===f);}
+  });}
+})();
+</script>
+</body>
+</html>

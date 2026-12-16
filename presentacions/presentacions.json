@@ -4,6 +4,21 @@
     "curs": "2n BAT",
     "tema": "Electricitat: corrent altern",
     "data": "2026-12-15",
-    "fitxer": "2n-bat/corrent-altern-v2.html"
+    "fitxer": "2n-bat/corrent-altern-v2.html",
+    "bloc": "Sistemes elèctrics i electrònics",
+    "ambit": "electronica",
+    "subtitol": "de l'alternador a la trifàsica",
+    "titular": "La guerra *dels corrents*",
+    "entradeta": "Per què el corrent altern va guanyar i com el calculem avui: fasors, impedància, potències i sistemes trifàsics.",
+    "resum": "Circuits R, L, C · Potències · Sistemes trifàsics",
+    "descripcio": "De l'alternador als sistemes trifàsics: fasors, impedància, triangle de potències i correcció del factor de potència, amb simuladors i un repte final.",
+    "etapes": [
+      "Generació i valors",
+      "Fasors i complexos",
+      "Receptors R, L, C",
+      "Circuits RL, RC, RLC",
+      "Potències i cos φ",
+      "Sistemes trifàsics"
+    ]
   }
 ]
