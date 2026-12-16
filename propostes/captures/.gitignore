@@ -1,0 +1,7 @@
+# Només es publiquen les miniatures de la galeria i les captures de portada i de la galeria
+*
+!.gitignore
+!*-miniatura.png
+!*-portada-escriptori.png
+!*-portada-mobil.png
+!galeria-*.png

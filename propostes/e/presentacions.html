@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentacions · Tecnologia i enginyeria · Institut Escola Sant Pol de Mar</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="estil.css">
+</head>
+<body>
+<a class="salta" href="#contingut">Salta al contingut</a>
+<header class="cap"><div class="filet-sup"><span>Batxillerat</span><span>Institut Escola Sant Pol de Mar</span><span>Curs 2026-2027</span></div><div class="mast-petit"><a href="index.html">Tecnologia <em>i</em> enginyeria</a></div><nav class="menu" aria-label="Menú principal"><a href="index.html">Inici</a><a href="1r-bat.html">1r BAT</a><a href="2n-bat.html">2n BAT</a><a href="presentacions.html" aria-current="page" class="actiu">Presentacions</a></nav></header>
+<main id="contingut">
+<section class="sec cap-pag">
+  <span class="cat">Hemeroteca</span>
+  <h1>L'arxiu de <em>presentacions</em></h1>
+  <p class="deck">Totes les presentacions de classe, de la més recent a la més antiga. S'obren al navegador i es passen amb les fletxes del teclat o tocant la pantalla.</p>
+  <div class="filtre" role="group" aria-label="Filtra per curs"><button data-filtre="tots" aria-pressed="true">Tots els cursos</button><button data-filtre="1r-bat" aria-pressed="false">1r BAT</button><button data-filtre="2n-bat" aria-pressed="false">2n BAT</button></div>
+</section>
+<section class="sec arxiu"><article class="art" data-curs="2n-bat"><div class="art-data"><time datetime="2026-12-15">15 de desembre de 2026</time><span>2n BAT</span></div><div class="art-cos"><span class="cat">Electricitat: corrent altern</span><h3><a href="../../presentacions/2n-bat/corrent-altern-v2.html">Corrent altern</a></h3><p class="deck">Circuits R, L, C · Potències · Sistemes trifàsics</p><p>De l'alternador als sistemes trifàsics: fasors, impedància, triangle de potències i correcció del factor de potència, amb simuladors i un repte final.</p><ol class="capitols"><li><i>1</i>Generació i valors</li><li><i>2</i>Fasors i complexos</li><li><i>3</i>Receptors R, L, C</li><li><i>4</i>Circuits RL, RC, RLC</li><li><i>5</i>Potències i cos φ</li><li><i>6</i>Sistemes trifàsics</li></ol><p class="peu-art">34 diapositives · <a class="llegeix" href="../../presentacions/2n-bat/corrent-altern-v2.html">Obre la presentació →</a></p></div></article><article class="art aviat" data-curs="1r-bat"><div class="art-data"><span class="properament">Properament</span><span>1r BAT</span></div><div class="art-cos"><span class="cat">1r de batxillerat</span><h3>Tecnologia i enginyeria I</h3><p class="deck">Les primeres presentacions d'aquest curs arribaran aviat.</p><p class="peu-art"><a class="llegeix" href="1r-bat.html">Veure la secció del curs →</a></p></div></article></section>
+</main>
+<footer class="peu"><div class="peu-in"><div class="peu-mast">Tecnologia <em>i</em> enginyeria</div><div><b>Institut Escola Sant Pol de Mar</b><span>Camp Balmanya, 08395 Sant Pol de Mar</span><a href="https://iesantpol.cat">iesantpol.cat</a></div></div></footer>
+<script>
+(function(){
+  var bs=document.querySelectorAll('[data-filtre]'), cs=document.querySelectorAll('[data-curs]');
+  for(var i=0;i<bs.length;i++){bs[i].addEventListener('click',function(){
+    var f=this.getAttribute('data-filtre');
+    for(var j=0;j<bs.length;j++){bs[j].setAttribute('aria-pressed',bs[j]===this?'true':'false');}
+    for(var k=0;k<cs.length;k++){cs[k].hidden=!(f==='tots'||cs[k].getAttribute('data-curs')===f);}
+  });}
+})();
+</script>
+</body>
+</html>
