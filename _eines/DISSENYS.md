@@ -1,6 +1,6 @@
 # Dissenys de la web de Tecnologia i enginyeria
 
-Set dissenys sobre el mateix contingut (`comu.py` + `presentacions/presentacions.json`). Cada un és
+Vuit dissenys sobre el mateix contingut (`comu.py` + `presentacions/presentacions.json`). Cada un és
 una plantilla Python (`_eines/d_<x>.py`) i un full d'estil (`<x>/estil.css`). Tipografies locals a
 `/fonts/` (Google Fonts, SIL Open Font License 1.1). Tots funcionen amb Chrome 79 i sense internet.
 
@@ -68,10 +68,31 @@ Per reaprofitar-ne un en un altre projecte: copia `<x>/estil.css`, les tipografi
 - **Tipografia:** Archivo (títols i text), IBM Plex Mono (numeració).
 - **Colors:** blanc `#FFFFFF`, grisos `#F2F2F0` / `#E3E3E0`, tinta `#111111`; vermell `#E4002B`.
 
+## F2 · Manual tècnic · color per curs
+- **Fitxers:** `_eines/d_f2.py` (fa servir la sortida de `d_f.py` i només la retoca), `f2/estil.css`
+  (es carrega **després** de `../f/estil.css` i només hi canvia l'èmfasi).
+- **Idea:** el mateix manual suís que F, però cada curs té el seu color d'èmfasi. F fa servir `var(--vermell)`
+  per a tot l'accent; F2 redefineix aquesta variable segons on és cada peça:
+  - **pàgina de curs** (`<body class="c-1r-bat">` / `c-2n-bat`): tot l'èmfasi (logo, menú actiu, números de
+    secció, retícula, fitxes, botons) pren el color d'aquell curs;
+  - **portada i presentacions**: el general (logo, menú, botó principal, números de secció, retícula) és
+    **tinta**; cada targeta de curs, fitxa, fila del registre i el mòdul de la darrera presentació prenen
+    el color del seu curs (`data-curs` o l'enllaç al curs). Al mòbil, cada fila del registre porta un filet
+    de color (la columna «Curs» s'hi amaga).
+  - **llegenda:** els números «1» i «2» del menú van en el color del curs a totes les pàgines; a la portada,
+    sota la figura dels àmbits, ■ 1r BAT ■ 2n BAT; a presentacions, els quadrets del filtre fan de llegenda.
+- **Colors:** 1r BAT blau cobalt `#0050B4` (7,5:1 sobre blanc, 6,7:1 sobre `#F2F2F0`);
+  2n BAT el vermell de F `#E4002B` (4,9:1 sobre blanc). La resta, com F.
+- **Per què:** el blau i el vermell purs són la parella clàssica del grafisme suís amb el negre i el blanc;
+  tenen tons oposats (es distingeixen també amb daltonisme vermell-verd, perquè el blau és molt més fosc),
+  i el blau, fosc i saturat, no es confon amb un enllaç de navegador ni amb un estat d'«OK» o d'avís
+  (descartats el verd, el groc i el taronja). El vermell es manté a 2n BAT perquè és el color propi del sistema F.
+- **Afegir un curs nou:** un `--c3` a `f2/estil.css` i una línia `.c-<slug>,[data-curs="<slug>"],…{--vermell:var(--c3)}`.
+
 ---
 
 ## Barra selectora (comuna)
 - **Fitxers:** `comu/selector.css`, `comu/selector.js`; la insereix `genera.py` (no les plantilles).
 - Barra fixa de 36 px (42 px al mòbil), gris fosc `#1D1F23`, tipografia del sistema. Aïllada del disseny
   amb `all: initial` i reserva el seu espai amb `padding-top` a `<html>`. Es pot amagar (×).
-- Desa el disseny a `localStorage` (`disseny`, `sd-amagat`).
+- Desa el disseny a `localStorage` (`disseny`, `sd-amagat`). Les claus poden portar xifres (`f2`).

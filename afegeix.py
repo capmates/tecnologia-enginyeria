@@ -7,7 +7,7 @@
   python3 afegeix.py --regenera        (només torna a generar les pàgines)
 
 Copia l'HTML a presentacions/<curs>/, actualitza presentacions/presentacions.json
-i regenera tots els dissenys de la web (basic/, a/ … f/) amb _eines/genera.py.
+i regenera tots els dissenys de la web (basic/, a/ … f/, f2/) amb _eines/genera.py.
 Al JSON s'hi poden afegir a mà camps opcionals (resum, descripcio, etapes, bloc, ambit,
 subtitol, titular, entradeta): vegeu _eines/comu.py. En tornar a afegir el mateix fitxer, es conserven.
 """
@@ -46,7 +46,7 @@ def desa(llista):
 
 
 def genera():
-    """Regenera els 7 dissenys i les redireccions de l'arrel (_eines/genera.py)."""
+    """Regenera els 8 dissenys i les redireccions de l'arrel (_eines/genera.py)."""
     r = subprocess.run([sys.executable, str(ARREL / "_eines" / "genera.py")])
     if r.returncode:
         sys.exit("Error en generar la web (mira el missatge de sobre).")

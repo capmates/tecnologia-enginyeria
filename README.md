@@ -1,9 +1,9 @@
 # Web de Tecnologia i enginyeria I i II
 
 Web estàtica (HTML + CSS, sense CDN ni recursos externs) de l'assignatura «Tecnologia i enginyeria I i II»
-de l'Institut Escola Sant Pol de Mar. Té **set dissenys** que es poden canviar en qualsevol moment
+de l'Institut Escola Sant Pol de Mar. Té **vuit dissenys** que es poden canviar en qualsevol moment
 amb la barra de dalt de tot: **Bàsic** (per defecte) · A Oscil·loscopi · B Sala de control · C Plànol tècnic ·
-D Taller · E Revista · F Manual tècnic. No conté dades d'alumnes.
+D Taller · E Revista · F Manual tècnic · F2 Manual tècnic amb un color per curs. No conté dades d'alumnes.
 
 Pública a **https://capmates.github.io/tecnologia-enginyeria/** (repositori `capmates/tecnologia-enginyeria`,
 GitHub Pages des de `main` / arrel). Es torna a publicar sola 1–2 minuts després de cada `git push`.
@@ -23,7 +23,7 @@ git add -A && git commit -m "Presentació: Títol" && git push
 
 - `--curs` ha de ser `1r BAT` o `2n BAT`.
 - L'script copia l'HTML a `presentacions/<curs>/`, l'apunta a `presentacions/presentacions.json`
-  i regenera **els 7 dissenys** (crida `_eines/genera.py`).
+  i regenera **els 8 dissenys** (crida `_eines/genera.py`).
 - `python3 afegeix.py --regenera` (o `python3 _eines/genera.py`) només torna a generar les pàgines.
 - Les presentacions **no** es tematitzen ni porten la barra, i el seu URL no canvia mai:
   `…/presentacions/<curs>/<fitxer>.html`.
@@ -48,7 +48,7 @@ git add -A && git commit -m "Presentació: Títol" && git push
 
 ```
 index.html, 1r-bat.html, 2n-bat.html      redireccions (generades)
-basic/ a/ b/ c/ d/ e/ f/                  un disseny per carpeta: 4 pàgines HTML (generades) + estil.css (a mà)
+basic/ a/ b/ c/ d/ e/ f/ f2/               un disseny per carpeta: 4 pàgines HTML (generades) + estil.css (a mà)
 comu/selector.css, comu/selector.js       barra selectora de disseny, comuna a tots
 fonts/                                    tipografies locals (OFL) i fonts.css
 presentacions/presentacions.json          dades de les presentacions
@@ -56,9 +56,9 @@ presentacions/<curs>/                     les presentacions (HTML)
 presentacions/index.html                  redirecció (URL antic)
 afegeix.py                                afegeix una presentació i regenera la web
 _eines/                                   generador (no es publica: Jekyll ignora les carpetes amb _)
-  genera.py      genera els 7 dissenys + redireccions
+  genera.py      genera els 8 dissenys + redireccions
   comu.py        contingut comú (textos, cursos, blocs, àmbits, icones) i lectura del JSON
-  d_<x>.py       plantilla de cada disseny
+  d_<x>.py       plantilla de cada disseny (d_f2.py reutilitza d_f.py i ../f/estil.css)
   comprova.py    dept-captura de totes les pàgines (escriptori i mòbil) → captures/
   prova_selector.py  prova automàtica del selector (canvis de disseny, redireccions, ?disseny=)
   comprova_publicada.py  després del push: totes les pàgines publicades donen 200

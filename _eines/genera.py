@@ -1,4 +1,4 @@
-"""Genera la web sencera: els 7 dissenys (basic, a … f), cadascun a la seva carpeta de l'arrel, amb la barra
+"""Genera la web sencera: els 8 dissenys (basic, a … f, f2), cadascun a la seva carpeta de l'arrel, amb la barra
 selectora de disseny, i les pàgines de redirecció de l'arrel (index.html i els URL antics).
 
 Ús:  python3 _eines/genera.py            (tots els dissenys)
@@ -34,7 +34,7 @@ def injecta(html, clau, pagina):
     html = html.replace('<html lang="ca">', '<html lang="ca" data-disseny="%s">' % clau, 1)
     html = html.replace('</head>', '<link rel="stylesheet" href="../comu/selector.css">\n'
                                    '<script src="../comu/selector.js"></script>\n</head>', 1)
-    html = html.replace('<body>\n', '<body>\n' + barra(clau, pagina), 1)
+    html = re.sub(r'(<body[^>]*>\n)', lambda m: m.group(1) + barra(clau, pagina), html, count=1)
     html = re.sub(r'<ol class="[^"]*"></ol>', '', html)   # presentacions sense etapes
     return html
 
@@ -49,7 +49,7 @@ def redireccio(pagina_desti, prefix, titol):
 <title>%(titol)s · Tecnologia i enginyeria · %(inst)s</title>
 <script>
 (function () {
-  var V = %(v)s, d = V[0], s = null, m = /[?&]disseny=([a-z]+)/.exec(location.search);
+  var V = %(v)s, d = V[0], s = null, m = /[?&]disseny=([a-z0-9]+)/.exec(location.search);
   try { s = localStorage.getItem('disseny'); } catch (e) {}
   if (V.indexOf(s) >= 0) d = s;
   if (m && V.indexOf(m[1]) >= 0) { d = m[1]; try { localStorage.setItem('disseny', d); } catch (e) {} }

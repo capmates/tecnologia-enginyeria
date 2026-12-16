@@ -6,7 +6,7 @@
 <title>Inici · Tecnologia i enginyeria · Institut Escola Sant Pol de Mar</title>
 <script>
 (function () {
-  var V = ['basic', 'a', 'b', 'c', 'd', 'e', 'f'], d = V[0], s = null, m = /[?&]disseny=([a-z]+)/.exec(location.search);
+  var V = ['basic', 'a', 'b', 'c', 'd', 'e', 'f', 'f2'], d = V[0], s = null, m = /[?&]disseny=([a-z0-9]+)/.exec(location.search);
   try { s = localStorage.getItem('disseny'); } catch (e) {}
   if (V.indexOf(s) >= 0) d = s;
   if (m && V.indexOf(m[1]) >= 0) { d = m[1]; try { localStorage.setItem('disseny', d); } catch (e) {} }

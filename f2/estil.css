@@ -1,0 +1,56 @@
+/* Disseny F2 · Manual tècnic amb un color per curs.
+   Es carrega DESPRÉS de ../f/estil.css i només canvia l'èmfasi: F fa servir var(--vermell) per a tot l'accent;
+   aquí aquesta variable passa a valer el color del curs de cada peça (o tinta, si la peça és general).
+     1r BAT  blau cobalt  #0050B4  (7,5:1 sobre blanc)
+     2n BAT  vermell F    #E4002B  (4,9:1 sobre blanc)
+   Chrome 79: variables CSS i selectors d'atribut, res més. */
+:root{
+  --c1:#0050B4;--c1-t:rgba(0,80,180,.024);
+  --c2:#E4002B;--c2-t:rgba(228,0,43,.028);
+  --vermell:var(--ink);--reticula:rgba(17,17,17,.02);
+}
+
+/* àmbit de cada curs: la pàgina sencera, o la peça (targeta, fitxa, fila, etiqueta) */
+.c-1r-bat,[data-curs="1r-bat"],a.curs[href="1r-bat.html"],.menu a[href="1r-bat.html"],[data-filtre="1r-bat"]{--vermell:var(--c1)}
+.c-2n-bat,[data-curs="2n-bat"],a.curs[href="2n-bat.html"],.menu a[href="2n-bat.html"],[data-filtre="2n-bat"]{--vermell:var(--c2)}
+.c-1r-bat{--reticula:var(--c1-t)}
+.c-2n-bat{--reticula:var(--c2-t)}
+
+/* retícula: a F és vermella; aquí, tinta (general) o el color del curs */
+main::before{background-image:repeating-linear-gradient(90deg,var(--reticula) 0,var(--reticula) calc((100% - 11*24px)/12),transparent calc((100% - 11*24px)/12),transparent calc((100% - 11*24px)/12 + 24px))}
+
+/* menú: el número de cada curs porta el seu color (fa de llegenda a totes les pàgines) */
+.menu a[href="1r-bat.html"] span,.menu a[href="2n-bat.html"] span{color:var(--vermell)}
+
+/* botó principal general: neutre (negre amb la fletxa en blanc) */
+.heroi .boto:not(.buit) i{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.heroi .boto:not(.buit):hover{background:var(--soft)}
+.heroi .boto:not(.buit):hover i{background:#fff}
+
+/* targetes de curs (portada): filet superior i número gran amb el color del curs */
+.curs{border-top-color:var(--vermell)}
+.curs .gran{color:var(--vermell)}
+.curs:hover .gran{color:var(--ink)}
+
+/* filtre de presentacions: el quadret de cada botó és el color del curs (fa de llegenda) */
+.filtre button::before{box-shadow:inset 0 0 0 2px var(--vermell)}
+.filtre button[aria-pressed="true"]::before{background:var(--vermell)}
+
+/* fila activa de la taula d'àmbits i mòdul de la darrera presentació */
+.modul li.vermell{background:var(--vermell)}
+
+/* llegenda discreta (portada) */
+.llegenda{display:flex;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--mute)}
+.llegenda span{display:inline-flex;align-items:center;margin-right:18px}
+.llegenda i{display:inline-block;width:10px;height:10px;margin-right:7px;background:var(--vermell)}
+
+/* registre: el curs de cada fila, en el seu color */
+.registre td:nth-child(3){color:var(--vermell);font-weight:600}
+
+/* peu: el filet de l'enllaç no pot ser tinta sobre tinta */
+.peu a{border-bottom-color:#9a9a9a}
+
+/* mòbil: la columna «Curs» del registre s'amaga; un filet de color a cada fila en fa les funcions */
+@media (max-width:700px){
+  .registre tbody td:first-child{box-shadow:inset 3px 0 0 var(--vermell);padding-left:10px}
+}

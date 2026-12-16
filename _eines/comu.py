@@ -26,6 +26,7 @@ DISSENYS = [
     ('d', 'D', 'Taller'),
     ('e', 'E', 'Revista'),
     ('f', 'F', 'Manual tècnic'),
+    ('f2', 'F2', 'Manual tècnic · color per curs'),
 ]
 
 PAGINES = [('index.html', 'Inici'), ('1r-bat.html', '1r BAT'), ('2n-bat.html', '2n BAT'),
