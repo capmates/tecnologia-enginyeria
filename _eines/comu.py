@@ -4,11 +4,12 @@ Les presentacions es llegeixen de presentacions/presentacions.json (l'omple afeg
 Camps obligatoris: titol, curs, tema, data, fitxer. Opcionals (si no hi són, es dedueixen):
 bloc, ambit, subtitol, titular (*cursiva*), entradeta, resum, descripcio, etapes, diapositives.
 
-Els textos dels blocs de cada curs són descriptius i provisionals: cal validar-los amb
-el professorat de Tecnologia.
+Els blocs i les unitats segueixen l'estructura del Google Site de l'assignatura (vegeu CURSOS).
+La guia (metodologia, avaluació, PAU i recursos) és a guia_txt.py.
 """
 import html, json, os, re
 from math import cos, sin, pi
+from guia_txt import GUIA, GUIA_INTRO, guia_cos, guia_index, enllacos_guia  # noqa: F401 (guia.html)
 
 ARREL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -30,7 +31,7 @@ DISSENYS = [
 ]
 
 PAGINES = [('index.html', 'Inici'), ('1r-bat.html', '1r BAT'), ('2n-bat.html', '2n BAT'),
-           ('presentacions.html', 'Presentacions')]
+           ('presentacions.html', 'Presentacions'), ('guia.html', 'Guia')]
 
 
 def _engranatge(cx=12, cy=12, ro=10, ri=7.4, dents=8):
@@ -63,46 +64,91 @@ def icona(clau, cls='ic', mida=24):
             % (cls, mida, mida, ICONES[clau]))
 
 
-AMBITS = [
-    ('mecanica', 'Mecànica i màquines', 'Mecanismes, transmissions, motors i màquines tèrmiques.'),
-    ('materials', 'Materials', 'Propietats, assajos i tractaments dels materials d\'enginyeria.'),
-    ('energia', 'Energia i sostenibilitat', 'Fonts d\'energia, eficiència i impacte ambiental.'),
-    ('electronica', 'Electricitat i electrònica', 'Corrent continu i altern, electrònica analògica i digital.'),
-    ('control', 'Control i robòtica', 'Sensors, actuadors i sistemes automàtics que responen a l\'entorn.'),
-    ('programacio', 'Programació', 'Algorismes, microcontroladors i tractament de dades.'),
-    ('fabricacio', 'Disseny i fabricació digital', 'Del croquis al prototip: tall làser, CNC i prototipatge.'),
-    ('cad', 'CAD i impressió 3D', 'Modelatge, plànols normalitzats i peces impreses.'),
-]
-
+# ---------------------------------------------------------------------------------------------------------
+# FONT ÚNICA dels continguts: blocs i unitats de cada curs. La portada (àmbits), les pàgines de curs i
+# el marcatge «Amb presentació» en surten tots. Estructura del Google Site de l'assignatura (decisió del
+# professorat, desembre de 2026). Cada bloc: titol, desc (una frase), ambit (clau d'AMBIT_DEF) i unitats.
+# 1r: unitats del Site (U0–U12; «Electrònica digital» era fora de l'índex del Site: aquí és U5b, al bloc 2).
+# 2n: el Site no té unitats; els blocs surten de la descripció curricular de Tecnologia industrial II
+# (màquines tèrmiques i elèctriques, oleohidràulica i electropneumàtica, sistemes automàtics i control,
+# programació de sistemes automàtics).
+# ---------------------------------------------------------------------------------------------------------
 CURSOS = {
     '1r-bat': dict(
         slug='1r-bat', curs='1r BAT', nom='Tecnologia i enginyeria I', nivell='1r de batxillerat', roma='I',
-        intro="Primer contacte amb l'enginyeria: com es dissenya, es calcula i es fabrica un objecte tècnic, "
-              "des dels mecanismes fins als circuits i la programació.",
+        intro="D'on surt l'energia i com arriba a casa, com es calcula un circuit, de què estan fets els objectes "
+              "i com es transmet el moviment: quatre blocs, amb pràctiques i petits projectes al taller.",
         blocs=[
-            ('Projectes i disseny', 'Del problema al prototip: especificacions, croquis, planificació i documentació.'),
-            ('Materials i fabricació', 'Propietats dels materials, assajos i tècniques de fabricació, també digitals.'),
-            ('Sistemes mecànics', 'Transmissió i transformació del moviment, esforços i estructures.'),
-            ('Sistemes elèctrics i electrònics', 'Circuits de corrent continu, magnituds i components bàsics.'),
-            ('Programació i sistemes informàtics', 'Algorismes i programació de microcontroladors.'),
-            ('Sistemes automàtics i robòtica', 'Sensors, actuadors i control per respondre a l\'entorn.'),
-            ('Tecnologia sostenible', 'Energia, consum i impacte ambiental de les solucions tècniques.'),
+            dict(titol='Recursos energètics', ambit='energia',
+                 desc="Fonts d'energia, centrals elèctriques i transport de l'energia, amb èmfasi en el consum "
+                      "responsable i l'estalvi energètic.",
+                 unitats=[('U0', 'Comencem (treball, energia i potència)'), ('U1', 'Recursos energètics'),
+                          ('U2', "Producció i distribució d'energia elèctrica"), ('U3', 'Energies alternatives')]),
+            dict(titol='Sistemes electrotècnics', ambit='electronica',
+                 desc="Magnituds i circuits de corrent continu, la instal·lació elèctrica d'un habitatge i "
+                      "l'electrònica digital, amb muntatges i simulació de circuits.",
+                 unitats=[('U4', 'Circuits de corrent continu'), ('U5', 'Instal·lacions elèctriques domèstiques'),
+                          ('U5b', 'Electrònica digital')]),
+            dict(titol='Materials', ambit='materials',
+                 desc="Propietats i assaigs dels materials, obtenció del ferro i de l'acer, tractaments tèrmics "
+                      "i materials no metàl·lics.",
+                 unitats=[('U6', 'Propietats i assaigs'), ('U7', 'Metal·lúrgia i siderúrgia'),
+                          ('U8', 'Metalls no fèrrics'), ('U9', 'Materials no metàl·lics')]),
+            dict(titol='Sistemes mecànics', ambit='mecanica',
+                 desc="Màquines simples i elements de màquines, mecanismes de transmissió del moviment i "
+                      "circuits pneumàtics, amb el muntatge d'algun sistema mecànic accionat per motor.",
+                 unitats=[('U10', 'Màquines simples i elements de màquines'),
+                          ('U11', 'Mecanismes de transmissió de moviment'), ('U12', 'Accionaments pneumàtics')]),
         ],
     ),
     '2n-bat': dict(
         slug='2n-bat', curs='2n BAT', nom='Tecnologia i enginyeria II', nivell='2n de batxillerat', roma='II',
-        intro="Aprofundim en els sistemes de l'enginyeria: materials, màquines, corrent altern, "
-              "control automàtic i sostenibilitat, amb la mirada posada en la PAU i en els estudis tècnics.",
+        intro="Les màquines tèrmiques i elèctriques, el corrent altern, l'oleohidràulica i l'electropneumàtica, "
+              "i els sistemes automàtics i la seva programació, amb la mirada posada en la PAU.",
         blocs=[
-            ('Materials', 'Estructura interna, assajos i tractaments dels materials d\'enginyeria.'),
-            ('Màquines i sistemes mecànics', 'Màquines tèrmiques, motors elèctrics, pneumàtica i hidràulica.'),
-            ('Sistemes elèctrics i electrònics', 'Corrent altern, circuits RLC, potències, trifàsica i electrònica digital.'),
-            ('Sistemes automàtics i de control', 'Llaç obert i tancat, diagrames de blocs i control programat.'),
-            ('Tecnologia sostenible', 'Eficiència energètica i cicle de vida dels productes.'),
-            ('Projectes d\'enginyeria', 'Un projecte complet, amb CAD i fabricació digital.'),
+            dict(titol='Màquines tèrmiques', ambit='energia', unitats=[],
+                 desc='Funcionament i aplicacions de les màquines tèrmiques.'),
+            dict(titol='Màquines elèctriques i corrent altern', ambit='electronica', unitats=[],
+                 desc='El corrent altern i el funcionament i les aplicacions de les màquines elèctriques.'),
+            dict(titol='Oleohidràulica i electropneumàtica', ambit='mecanica', unitats=[],
+                 desc='Elements i circuits oleohidràulics i electropneumàtics.'),
+            dict(titol='Sistemes automàtics i control', ambit='control', unitats=[],
+                 desc='Sistemes automàtics i de control, que integren els continguts de tot el batxillerat.'),
+            dict(titol='Programació de sistemes automàtics', ambit='programacio', unitats=[],
+                 desc='Programació de sistemes automàtics amb eines informàtiques.'),
         ],
     ),
 }
+
+# Àmbits de la portada: agrupen els blocs dels dos cursos (només el nom és propi; la descripció es genera
+# a partir dels blocs, perquè la portada no digui res diferent de les pàgines de curs).
+AMBIT_DEF = [
+    ('energia', 'Energia', 'Energia'),
+    ('electronica', 'Electricitat i electrònica', 'Electricitat'),
+    ('materials', 'Materials', 'Materials'),
+    ('mecanica', 'Mecànica i fluids', 'Mecànica'),
+    ('control', 'Sistemes automàtics i control', 'Control'),
+    ('programacio', 'Programació', 'Programació'),
+]
+AMBIT_CURT = dict((k, c) for k, t, c in AMBIT_DEF)
+
+
+def _ambits():
+    out = []
+    for k, t, c in AMBIT_DEF:
+        parts = ['%s: %s' % (cu['curs'], b['titol']) for cu in CURSOS.values() for b in cu['blocs'] if b['ambit'] == k]
+        if parts:
+            out.append((k, t, ' · '.join(parts) + '.'))
+    return out
+
+
+AMBITS = _ambits()   # [(clau, títol, «1r BAT: … · 2n BAT: …»)]
+for _c in CURSOS.values():
+    for _i, _b in enumerate(_c['blocs']):
+        _b['n'] = _i + 1
+        assert _b['ambit'] in AMBIT_CURT, _b
+NUMS = ['zero', 'un', 'dos', 'tres', 'quatre', 'cinc', 'sis', 'set', 'vuit', 'nou', 'deu']
+N_AMBITS = NUMS[len(AMBITS)]   # «sis»
 
 MESOS = ['gener', 'febrer', 'març', 'abril', 'maig', 'juny', 'juliol', 'agost', 'setembre', 'octubre',
          'novembre', 'desembre']
@@ -170,8 +216,14 @@ def _carrega():
     llista.sort(key=lambda p: (p['data'], p['titol']), reverse=True)
     for k, c in CURSOS.items():
         c['presentacions'] = [p for p in llista if p['slug'] == k]
-        noms = [b[0] for b in c['blocs']]
+        noms = [b['titol'] for b in c['blocs']]
         c['actiu'] = set(noms.index(p['bloc']) for p in c['presentacions'] if p['bloc'] in noms)
+        for b in c['blocs']:
+            b['ppts'] = [p for p in c['presentacions'] if p['bloc'] == b['titol']]
+        for p in c['presentacions']:
+            if p['bloc'] not in noms:
+                print('Avís: la presentació «%s» diu bloc «%s», que no és cap bloc de %s (%s)'
+                      % (p['titol'], p['bloc'], c['curs'], ' | '.join(noms)))
     return llista
 
 
@@ -180,6 +232,14 @@ if not PRESENTACIONS:
     raise SystemExit('presentacions.json no té cap presentació: cal com a mínim una per generar la web.')
 CA = PRESENTACIONS[0]        # la darrera presentació (destacada a les portades)
 AMBITS_ACTIUS = set(p['ambit'] for p in PRESENTACIONS if p['ambit'])
+
+
+def unitats(b, cls='unitats'):
+    """Llista de les unitats d'un bloc i de les seves presentacions (enllaçades). Buida si no n'hi ha."""
+    li = ''.join('<li><span class="u-num">%s</span><span class="u-t">%s</span></li>' % u for u in b['unitats'])
+    li += ''.join('<li class="u-ppt"><span class="u-num">&#9654;</span><a class="u-t" href="%s">Presentació: %s</a></li>'
+                  % (p['url'], p['titol']) for p in b['ppts'])
+    return '<ul class="%s">%s</ul>' % (cls, li) if li else ''
 
 
 def totes(fp, fa):

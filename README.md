@@ -28,8 +28,10 @@ git add -A && git commit -m "Presentació: Títol" && git push
 - Les presentacions **no** es tematitzen ni porten la barra, i el seu URL no canvia mai:
   `…/presentacions/<curs>/<fitxer>.html`.
 - Per lluir més la presentació a les portades, al JSON s'hi poden afegir a mà camps opcionals:
-  `resum`, `descripcio`, `etapes` (llista de textos), `bloc` (un dels blocs del curs, per marcar-lo),
-  `ambit` (`mecanica`, `materials`, `energia`, `electronica`, `control`, `programacio`, `fabricacio`, `cad`),
+  `resum`, `descripcio`, `etapes` (llista de textos), `bloc` (el títol exacte d'un dels blocs del curs, a
+  `_eines/comu.py`: la presentació surt enllaçada dins d'aquell bloc i el bloc es marca «Amb presentació»;
+  si no coincideix, `genera.py` avisa), `ambit` (`energia`, `electronica`, `materials`, `mecanica`, `control`,
+  `programacio`),
   `subtitol`, `titular` (amb `*cursiva*`, per a la Revista), `entradeta`, `diapositives`
   (si no hi és, es compten soles). Si no hi són, es dedueixen del títol i el tema.
   En tornar a afegir el mateix fitxer amb `afegeix.py`, aquests camps es conserven.
@@ -39,16 +41,18 @@ git add -A && git commit -m "Presentació: Títol" && git push
 - `/` (arrel) salta a la portada del disseny desat al navegador (per defecte, Bàsic).
 - `/?disseny=e` obre un disseny concret (i el deixa desat): és l'enllaç per compartir. També `/e/` directament.
 - Cada disseny és a la seva carpeta amb les mateixes pàgines: `index.html`, `1r-bat.html`, `2n-bat.html`,
-  `presentacions.html`. En canviar de disseny, et quedes a la mateixa pàgina.
-- Els URL antics (`/1r-bat.html`, `/2n-bat.html`, `/presentacions/index.html`) redirigeixen a la pàgina
-  equivalent del disseny desat.
+  `presentacions.html` i `guia.html` (metodologia, avaluació, PAU i recursos, amb ancoratges `#metodologia`,
+  `#avaluacio`, `#pau`, `#recursos`). En canviar de disseny, et quedes a la mateixa pàgina (i al mateix ancoratge).
+- Els URL antics (`/1r-bat.html`, `/2n-bat.html`, `/presentacions/index.html`) i `/guia.html` redirigeixen a la
+  pàgina equivalent del disseny desat.
 - La barra es pot amagar amb la `×` (queda un botó «Disseny» a baix a la dreta per tornar-la a mostrar).
 
 ## Estructura
 
 ```
-index.html, 1r-bat.html, 2n-bat.html      redireccions (generades)
-basic/ a/ b/ c/ d/ e/ f/ f2/               un disseny per carpeta: 4 pàgines HTML (generades) + estil.css (a mà)
+index.html, 1r-bat.html, 2n-bat.html,     redireccions (generades)
+guia.html
+basic/ a/ b/ c/ d/ e/ f/ f2/               un disseny per carpeta: 5 pàgines HTML (generades) + estil.css (a mà)
 comu/selector.css, comu/selector.js       barra selectora de disseny, comuna a tots
 fonts/                                    tipografies locals (OFL) i fonts.css
 presentacions/presentacions.json          dades de les presentacions
@@ -57,11 +61,14 @@ presentacions/index.html                  redirecció (URL antic)
 afegeix.py                                afegeix una presentació i regenera la web
 _eines/                                   generador (no es publica: Jekyll ignora les carpetes amb _)
   genera.py      genera els 8 dissenys + redireccions
-  comu.py        contingut comú (textos, cursos, blocs, àmbits, icones) i lectura del JSON
+  comu.py        FONT ÚNICA dels continguts: cursos, blocs i unitats (CURSOS); els àmbits de la portada
+                 se'n deriven (AMBIT_DEF); icones i lectura del JSON
+  guia_txt.py    textos de la guia (metodologia, avaluació, PAU, recursos) i el seu HTML (classes g-…)
   d_<x>.py       plantilla de cada disseny (d_f2.py reutilitza d_f.py i ../f/estil.css)
   comprova.py    dept-captura de totes les pàgines (escriptori i mòbil) → captures/
   prova_selector.py  prova automàtica del selector (canvis de disseny, redireccions, ?disseny=)
   comprova_publicada.py  després del push: totes les pàgines publicades donen 200
+  comprova_enllacos.py   els enllaços externs de la guia responen (curl)
   miniatures.py  captures a 1280×720 i 1920×1080 (pissarra)
   fonts.py       baixa les tipografies a fonts/
   DISSENYS.md    fitxa de cada disseny (per reaprofitar-los)
@@ -73,9 +80,11 @@ l'aspecte, a `<x>/estil.css`.
 
 ## Afegir un disseny nou
 
-1. Crea `_eines/d_<clau>.py` amb una funció `render()` que torni un diccionari amb les 4 pàgines
-   (`index.html`, `1r-bat.html`, `2n-bat.html`, `presentacions.html`). Fes servir `cap()`, `menu()`,
-   `totes()`, `CURSOS`, `PRESENTACIONS`, `CA` (la darrera presentació) de `comu.py`; copia l'estructura de `d_basic.py`.
+1. Crea `_eines/d_<clau>.py` amb una funció `render()` que torni un diccionari amb les 5 pàgines
+   (`index.html`, `1r-bat.html`, `2n-bat.html`, `presentacions.html`, `guia.html`). Fes servir `cap()`, `menu()`,
+   `totes()`, `unitats()`, `guia_cos()`, `guia_index()`, `CURSOS`, `AMBITS`, `GUIA`, `PRESENTACIONS`, `CA`
+   (la darrera presentació) de `comu.py`; copia l'estructura de `d_basic.py`.
+   Al CSS, estila les classes `.unitats` i `g-…` de la guia (mira el final de `basic/estil.css`).
 2. Crea `<clau>/estil.css`. Si cal una tipografia nova, afegeix-la a `_eines/fonts.py` i executa'l.
 3. Afegeix `('<clau>', 'Lletra curta', 'Nom')` a `DISSENYS` de `_eines/comu.py` (el primer és el per defecte).
 4. `python3 _eines/genera.py`, `python3 _eines/comprova.py <clau>` i
@@ -89,5 +98,15 @@ l'aspecte, a `<x>/estil.css`.
 - El disseny triat es desa al navegador (`localStorage`); sense JavaScript, l'arrel obre el Bàsic.
 - Les presentacions poden portar enllaços externs (p. ex. simuladors) i tipografies de Google Fonts:
   sense internet es veuen amb tipografia de reserva i aquells enllaços no s'obren.
-- Els textos dels blocs de cada curs (a `comu.py`) són descriptius i provisionals: cal validar-los
-  amb el professorat de Tecnologia.
+## Continguts (des de desembre de 2026)
+
+- Estructura de blocs del Google Site de l'assignatura (decisió del professorat), no la del currículum nou.
+- **1r BAT:** 4 blocs i 13 unitats del Site (U0–U12). La pàgina «06 Electrònica digital», fora de l'índex
+  del Site, és la **U5b** del bloc 2 (així no xoca amb la U6). Sempre «Sistemes electrotècnics».
+- **2n BAT:** el Site no hi té unitats; els 5 blocs surten de la descripció curricular de Tecnologia
+  industrial II (màquines tèrmiques; màquines elèctriques i corrent altern; oleohidràulica i
+  electropneumàtica; sistemes automàtics i control; programació de sistemes automàtics). Cal validar-los.
+- **Guia:** l'estructura de la PAU que hi surt és la de l'antiga Tecnologia industrial i porta un avís:
+  cal comprovar-la amb els models vigents. Enllaços externs: `python3 _eines/comprova_enllacos.py`.
+- Errors del Site que no s'han copiat: objectius de biologia al bloc 1, «electrònics» vs «electrotècnics»,
+  dues unitats «06», enllaços creuats equivocats, adreces de correu.

@@ -1,8 +1,7 @@
 """Disseny B · Sala de control (panell industrial, sinòptic i instruments)."""
 from comu import *
 
-CURT = {'mecanica': 'Mecànica', 'materials': 'Materials', 'energia': 'Energia', 'electronica': 'Electrònica',
-        'control': 'Control i robòtica', 'programacio': 'Programació', 'fabricacio': 'Fabricació digital', 'cad': 'CAD i 3D'}
+CURT = AMBIT_CURT
 ADR = {'1r-bat': 'I', '2n-bat': 'Q'}
 
 
@@ -24,12 +23,13 @@ def cargols():
 
 
 def sinoptic():
-    ys = [52, 152, 268, 368]
+    mig = (len(AMBITS) + 1) // 2          # nodes per costat
+    ys = [int(round(210 + (j - (mig - 1) / 2.0) * (316.0 / max(mig - 1, 1)))) for j in range(mig)] if mig > 1 else [210]
     s = ['<svg class="sinoptic" viewBox="0 0 600 420" role="img" aria-label="Sinòptic dels àmbits de Tecnologia i enginyeria">']
     # canonades
     for idx, (k, t, d) in enumerate(AMBITS):
-        esq = idx < 4
-        y = ys[idx % 4]
+        esq = idx < mig
+        y = ys[idx % mig]
         if esq:
             path = 'M182 %d H204 V210 H226' % y
         else:
@@ -40,8 +40,8 @@ def sinoptic():
              '<text x="300" y="224" text-anchor="middle" class="n1">i enginyeria</text>'
              '<circle cx="364" cy="182" r="4" class="led-s verd"/></g>')
     for idx, (k, t, d) in enumerate(AMBITS):
-        esq = idx < 4
-        y = ys[idx % 4]
+        esq = idx < mig
+        y = ys[idx % mig]
         x = 10 if esq else 418
         act = ' actiu' if k == CA['ambit'] else ''
         s.append('<g class="node%s" transform="translate(%d %d)"><rect width="172" height="48" rx="5"/>'
@@ -84,8 +84,8 @@ def targeta_aviat(c):
 
 def modul_curs(c):
     n = len(c['presentacions'])
-    io = ''.join('<li><span class="adr">%s0.%d</span>%s%s</li>' % (ADR[c['slug']], i, t, ' <i class="led verd"></i>' if i in c['actiu'] else '')
-                 for i, (t, d) in enumerate(c['blocs']))
+    io = ''.join('<li><span class="adr">%s0.%d</span>%s%s</li>' % (ADR[c['slug']], i, b['titol'], ' <i class="led verd"></i>' if i in c['actiu'] else '')
+                 for i, b in enumerate(c['blocs']))
     led = '<i class="led verd"></i>' + npres(n) if n else '<i class="led ambre parpelleja"></i>Aviat'
     return ('<article class="modul mcurs">%s<div class="mcap"><span class="codi">Mòdul TE-%s</span><span class="estat-led">%s</span></div>'
             '<h3>%s</h3><p class="niv">%s</p><p>%s</p><ul class="io">%s</ul>'
@@ -100,7 +100,7 @@ def portada():
     <div class="heroi-txt">
       <span class="codi">Panell principal</span>
       <h1>Tecnologia i enginyeria</h1>
-      <p class="lead">Les presentacions de classe de 1r i 2n de batxillerat, organitzades com un sistema: dos cursos, vuit àmbits i un mateix objectiu, entendre com funcionen les màquines.</p>
+      <p class="lead">Les presentacions de classe de 1r i 2n de batxillerat, organitzades com un sistema: dos cursos, %s àmbits i un mateix objectiu, entendre com funcionen les màquines.</p>
       <div class="botons"><a class="polsador verd" href="presentacions.html"><span class="cap-p"></span>Presentacions</a><a class="polsador" href="#moduls"><span class="cap-p"></span>Els cursos</a></div>
     </div>
     <div class="heroi-sin">%s</div>
@@ -118,7 +118,7 @@ def portada():
 <section class="zona">
   <h2><span class="codi">Llegenda</span>Els àmbits del sistema</h2>
   <ul class="llegenda">%s</ul>
-</section>''' % (cargols(), sinoptic(), instrument('Cursos', 2, 2), instrument('Àmbits', 8, 8), instrument('Presentacions', len(PRESENTACIONS), max(10, len(PRESENTACIONS))),
+</section>''' % (cargols(), N_AMBITS, sinoptic(), instrument('Cursos', 2, 2), instrument('Àmbits', len(AMBITS), len(AMBITS)), instrument('Presentacions', len(PRESENTACIONS), max(10, len(PRESENTACIONS))),
                  modul_curs(CURSOS['1r-bat']), modul_curs(CURSOS['2n-bat']), targeta_ppt(CA, '%02d' % CA['n']), llista)
     return shell('index.html', 'Inici', cos)
 
@@ -136,9 +136,10 @@ def presentacions():
 def curs(slug):
     c = CURSOS[slug]
     n = len(c['presentacions'])
-    brk = ''.join('<li class="intr%s"><span class="adr">%s0.%d</span><span class="palanca" aria-hidden="true"><i></i></span><b>%s</b><span class="d">%s</span><span class="est">%s</span></li>'
-                  % (' on' if i in c['actiu'] else '', ADR[slug], i, t, d, 'Amb presentació' if i in c['actiu'] else 'Properament')
-                  for i, (t, d) in enumerate(c['blocs']))
+    brk = ''.join('<li class="intr%s"><span class="adr">%s0.%d</span><span class="palanca" aria-hidden="true"><i></i></span><b>%s</b><span class="d">%s</span>%s<span class="est">%s</span></li>'
+                  % (' on' if i in c['actiu'] else '', ADR[slug], i, b['titol'], b['desc'], unitats(b),
+                     'Amb presentació' if i in c['actiu'] else 'Properament')
+                  for i, b in enumerate(c['blocs']))
     pres = ''.join(targeta_ppt(p, '%02d' % p['n']) for p in c['presentacions']) or targeta_aviat(c)
     cos = '''<section class="zona">
   <div class="modul cap-pag">%s<span class="codi">Mòdul TE-%s · %s</span><h1>%s</h1><p class="lead">%s</p>
@@ -157,6 +158,16 @@ def curs(slug):
     return shell(slug + '.html', c['nom'], cos)
 
 
+def guia():
+    secs = ''.join('<section class="zona g-sec" id="%s"><h2><span class="codi">G-%02d</span>%s</h2><div class="modul g-mod">%s%s</div></section>'
+                   % (s['id'], i + 1, s['titol'], cargols(), guia_cos(s)) for i, s in enumerate(GUIA))
+    cos = '''<section class="zona">
+  <div class="modul cap-pag">%s<span class="codi">Manual d'operació</span><h1>Guia de l'assignatura</h1><p class="lead">%s</p>%s</div>
+</section>
+%s''' % (cargols(), GUIA_INTRO, guia_index(), secs)
+    return shell('guia.html', "Guia de l'assignatura", cos)
+
+
 def render():
     return {'index.html': portada(), 'presentacions.html': presentacions(),
-            '1r-bat.html': curs('1r-bat'), '2n-bat.html': curs('2n-bat')}
+            '1r-bat.html': curs('1r-bat'), '2n-bat.html': curs('2n-bat'), 'guia.html': guia()}

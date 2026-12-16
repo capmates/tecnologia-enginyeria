@@ -60,7 +60,7 @@ def portada():
   <div class="hero-txt">
     <div class="kicker">Batxillerat <b>1r · 2n</b></div>
     <h1>Tecnologia i <em>enginyeria</em></h1>
-    <p class="sub">Mecànica <span>·</span> Electricitat <span>·</span> Control <span>·</span> Fabricació digital</p>
+    <p class="sub">%s</p>
     <div class="ctas"><a class="btn pri" href="presentacions.html">Veure les presentacions</a><a class="btn" href="#cursos">Tria el curs</a></div>
   </div>
   <div class="readout mono" aria-hidden="true">CH1-3 · f = <span id="freq">50,00</span> Hz · 120°</div>
@@ -93,9 +93,9 @@ def portada():
 <section class="sec">
   <div class="kicker">Què hi treballem</div>
   <h2>Molt més que <em>electricitat</em></h2>
-  <p class="lead">Tecnologia i enginyeria és l'assignatura on es dissenya, es calcula i es construeix. Aquests són els àmbits que recorren els dos cursos.</p>
+  <p class="lead">Tecnologia i enginyeria és l'assignatura on es dissenya, es calcula i es construeix. Aquests són els àmbits que recorren els dos cursos, amb els blocs de cadascun.</p>
   <ul class="ambits">%s</ul>
-</section>''' % (INSTITUT, CURS_ESCOLAR, tcurs(c1), tcurs(c2),
+</section>''' % (' <span>·</span> '.join(AMBIT_CURT[k] for k, t, d in AMBITS), INSTITUT, CURS_ESCOLAR, tcurs(c1), tcurs(c2),
                  ('%s, <em>%s</em>' % (CA['titol'], CA['subtitol'])) if CA['subtitol'] else CA['titular'], CA['curs'], CA['bloc'], CA['titol'], CA['resum'], CA['desc'],
                  et, CA['url'], CA['diapos'], CA['data_txt'], amb)
     return shell('index.html', 'Inici', cos, '<script src="ones.js"></script>\n')
@@ -115,9 +115,9 @@ def presentacions():
 def curs(slug):
     c = CURSOS[slug]
     its = []
-    for i, (t, d) in enumerate(c['blocs']):
+    for i, b in enumerate(c['blocs']):
         cur = ' cur' if i in c['actiu'] else ''
-        its.append('<li class="card it%s"><span class="no">%02d</span><h3>%s</h3><p>%s</p></li>' % (cur, i + 1, t, d))
+        its.append('<li class="card it%s"><span class="no">%02d</span><h3>%s</h3><p>%s</p>%s</li>' % (cur, b['n'], b['titol'], b['desc'], unitats(b)))
     pres = ''.join(targeta_ppt(p, '%02d' % p['n_curs']) for p in c['presentacions']) or targeta_aviat(c)
     n = len(c['presentacions'])
     cos = '''<section class="cap-pag">
@@ -140,6 +140,19 @@ def curs(slug):
     return shell(slug + '.html', c['nom'], cos)
 
 
+def guia():
+    secs = ''.join('<section class="sec g-sec" id="%s"><div class="kicker">%02d</div><h2>%s</h2>%s</section>'
+                   % (s['id'], i + 1, s['titol'], guia_cos(s)) for i, s in enumerate(GUIA))
+    cos = '''<section class="cap-pag">
+  <div class="kicker">Tecnologia i enginyeria <b>I · II</b></div>
+  <h1>Guia de <em>l'assignatura</em></h1>
+  <p class="lead">%s</p>
+  %s
+</section>
+%s''' % (GUIA_INTRO, guia_index(), secs)
+    return shell('guia.html', "Guia de l'assignatura", cos)
+
+
 def render():
     return {'index.html': portada(), 'presentacions.html': presentacions(),
-            '1r-bat.html': curs('1r-bat'), '2n-bat.html': curs('2n-bat')}
+            '1r-bat.html': curs('1r-bat'), '2n-bat.html': curs('2n-bat'), 'guia.html': guia()}

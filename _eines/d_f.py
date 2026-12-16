@@ -59,14 +59,14 @@ def portada():
     <p class="lead">Materials de classe de Tecnologia i enginyeria I i II, al batxillerat de l'%s. Presentacions per projectar a l'aula i per repassar a casa.</p>
     <div class="botons"><a class="boto" href="presentacions.html"><span>Presentacions</span><i aria-hidden="true">→</i></a><a class="boto buit" href="#cursos"><span>Cursos</span><i aria-hidden="true">↓</i></a></div>
   </div>
-  <div class="heroi-mod">%s<p class="mono peu-mod">Fig. 0 · Vuit àmbits. En vermell, el de la darrera presentació.</p></div>
+  <div class="heroi-mod">%s<p class="mono peu-mod">Fig. 0 · %s àmbits. En vermell, el de la darrera presentació.</p></div>
 </section>
 %s
 %s
-%s''' % (INSTITUT, modul_ambits(),
+%s''' % (INSTITUT, modul_ambits(), N_AMBITS.capitalize(),
          secc('1', 'Cursos', '<div class="cursos">%s</div>' % cursos, 'cursos'),
          secc('2', 'Darrera presentació', bloc_ppt(CA, '2')),
-         secc('3', 'Àmbits', '<table class="taula"><thead><tr><th>Codi</th><th>Àmbit</th><th>Contingut</th></tr></thead><tbody>%s</tbody></table>' % amb))
+         secc('3', 'Àmbits', '<table class="taula"><thead><tr><th>Codi</th><th>Àmbit</th><th>Blocs</th></tr></thead><tbody>%s</tbody></table>' % amb))
     return shell('index.html', 'Inici', cos)
 
 
@@ -90,9 +90,10 @@ def curs(slug):
     c = CURSOS[slug]
     num = '1' if slug == '1r-bat' else '2'
     n = len(c['presentacions'])
-    bl = ''.join('<li%s><span class="mono">%s.%d</span><b>%s</b><span class="d">%s</span>%s</li>' % (
-        ' class="act"' if i in c['actiu'] else '', num, i + 1, t, d, '<span class="mono r">Amb presentació</span>' if i in c['actiu'] else '<span></span>')
-        for i, (t, d) in enumerate(c['blocs']))
+    bl = ''.join('<li%s><span class="mono">%s.%d</span><b>%s</b><span class="d">%s%s</span>%s</li>' % (
+        ' class="act"' if i in c['actiu'] else '', num, b['n'], b['titol'], b['desc'], unitats(b),
+        '<span class="mono r">Amb presentació</span>' if i in c['actiu'] else '<span></span>')
+        for i, b in enumerate(c['blocs']))
     pres = ''.join(bloc_ppt(p, 'P%d' % p['n']) for p in c['presentacions']) or bloc_aviat(c)
     cos = '''<section class="cap-pag curs-cap"><span class="roma" aria-hidden="true">%s</span><p class="mono sup">%s · %s</p><h1>%s</h1>
 <p class="lead">%s</p>
@@ -104,6 +105,14 @@ def curs(slug):
     return shell(slug + '.html', c['nom'], cos)
 
 
+def guia():
+    secs = ''.join(secc('4.%d' % (i + 1), s['titol'], guia_cos(s), s['id']) for i, s in enumerate(GUIA))
+    cos = '''<section class="cap-pag"><p class="mono sup">4 · Guia</p><h1>Guia de l'assignatura</h1>
+<p class="lead">%s</p>%s</section>
+%s''' % (GUIA_INTRO, guia_index(), secs)
+    return shell('guia.html', "Guia de l'assignatura", cos)
+
+
 def render():
     return {'index.html': portada(), 'presentacions.html': presentacions(),
-            '1r-bat.html': curs('1r-bat'), '2n-bat.html': curs('2n-bat')}
+            '1r-bat.html': curs('1r-bat'), '2n-bat.html': curs('2n-bat'), 'guia.html': guia()}

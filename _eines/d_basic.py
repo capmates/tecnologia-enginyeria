@@ -87,7 +87,7 @@ def portada():
   <ul class="files">%s</ul>
 </div></section>
 <section class="sec sec-gris"><div class="amp">
-  <div class="sec-cap"><h2>Què s'hi treballa</h2><p>Els àmbits que recorren els dos cursos de l'assignatura.</p></div>
+  <div class="sec-cap"><h2>Què s'hi treballa</h2><p>Els blocs dels dos cursos, agrupats per àmbits.</p></div>
   <ul class="ambits">%s</ul>
 </div></section>''' % (CURS_ESCOLAR, FLETXA, CA['url'], CA['titol'], CA['resum'], etiqueta_curs(CA), CA['data'], CA['data_txt'],
                        targeta_curs(CURSOS['1r-bat']), targeta_curs(CURSOS['2n-bat']), FLETXA, darreres, amb)
@@ -113,10 +113,10 @@ def presentacions():
 def curs(slug):
     c = CURSOS[slug]
     n = len(c['presentacions'])
-    blocs = ''.join('<li%s><span class="num">%d</span><div><h3>%s</h3><p>%s</p>%s</div></li>' % (
-        ' class="amb-ppt"' if i in c['actiu'] else '', i + 1, t, d,
+    blocs = ''.join('<li%s><span class="num">%d</span><div><h3>%s</h3><p>%s</p>%s%s</div></li>' % (
+        ' class="amb-ppt"' if i in c['actiu'] else '', b['n'], b['titol'], b['desc'], unitats(b),
         '<span class="marca-ppt">Amb presentació</span>' if i in c['actiu'] else '')
-        for i, (t, d) in enumerate(c['blocs']))
+        for i, b in enumerate(c['blocs']))
     pres = ''.join(fitxa_ppt(p) for p in c['presentacions']) or fitxa_aviat(c)
     cos = '''<section class="cap-pag"><div class="amp">
   <p class="avant">%s</p>
@@ -135,6 +135,19 @@ def curs(slug):
     return shell(slug + '.html', c['nom'], cos, molles='<span aria-current="page">%s</span>' % c['curs'])
 
 
+def guia():
+    secs = ''.join('<section class="sec g-sec" id="%s"><div class="amp"><div class="sec-cap"><h2>%s</h2></div>%s</div></section>'
+                   % (s['id'], s['titol'], guia_cos(s)) for s in GUIA)
+    cos = '''<section class="cap-pag"><div class="amp">
+  <p class="avant">Tecnologia i enginyeria I i II</p>
+  <h1>Guia de l'assignatura</h1>
+  <p class="lead">%s</p>
+  %s
+</div></section>
+%s''' % (GUIA_INTRO, guia_index(), secs)
+    return shell('guia.html', "Guia de l'assignatura", cos, molles='<span aria-current="page">Guia</span>')
+
+
 def render():
     return {'index.html': portada(), 'presentacions.html': presentacions(),
-            '1r-bat.html': curs('1r-bat'), '2n-bat.html': curs('2n-bat')}
+            '1r-bat.html': curs('1r-bat'), '2n-bat.html': curs('2n-bat'), 'guia.html': guia()}

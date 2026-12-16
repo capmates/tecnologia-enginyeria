@@ -1,6 +1,7 @@
 # Dissenys de la web de Tecnologia i enginyeria
 
-Vuit dissenys sobre el mateix contingut (`comu.py` + `presentacions/presentacions.json`). Cada un és
+Vuit dissenys sobre el mateix contingut (`comu.py`, `guia_txt.py` i `presentacions/presentacions.json`),
+cadascun amb les mateixes 5 pàgines (inici, 1r BAT, 2n BAT, presentacions i guia). Cada un és
 una plantilla Python (`_eines/d_<x>.py`) i un full d'estil (`<x>/estil.css`). Tipografies locals a
 `/fonts/` (Google Fonts, SIL Open Font License 1.1). Tots funcionen amb Chrome 79 i sense internet.
 
@@ -90,6 +91,16 @@ Per reaprofitar-ne un en un altre projecte: copia `<x>/estil.css`, les tipografi
 - **Afegir un curs nou:** un `--c3` a `f2/estil.css` i una línia `.c-<slug>,[data-curs="<slug>"],…{--vermell:var(--c3)}`.
 
 ---
+
+## Peces comunes a tots els dissenys
+- **Unitats dels blocs** (`comu.unitats(b)`): `<ul class="unitats">` amb `.u-num` (U0, U5b…) i `.u-t`;
+  les presentacions del bloc hi surten com a `li.u-ppt` amb enllaç.
+- **Guia** (`guia_txt.guia_cos(s)`): `.guia` amb `.g-h`, `.g-p`, `.g-llista`, `.g-passos` (`.g-n`),
+  `.g-avis` (avís ben visible, `role="note"`), `.g-taula`, `.g-enllacos` (`.g-nota`, `.g-url`), i l'índex `.g-index`.
+  L'estructura és al final de cada `estil.css` (bloc «Unitats dels blocs i guia»); cada disseny hi posa colors i
+  tipografia. A F2 l'avís va en tinta (el vermell hi vol dir 2n BAT).
+- **Àmbits de la portada:** sis, derivats dels blocs dels dos cursos; les graelles són de 3 columnes
+  (B: el sinòptic posa la meitat dels nodes a cada costat).
 
 ## Barra selectora (comuna)
 - **Fitxers:** `comu/selector.css`, `comu/selector.js`; la insereix `genera.py` (no les plantilles).

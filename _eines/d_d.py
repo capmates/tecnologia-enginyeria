@@ -94,9 +94,10 @@ def presentacions():
 def curs(slug):
     c = CURSOS[slug]
     n = len(c['presentacions'])
-    cal = ''.join('<li class="calaix%s"><span class="porta-eti"><b>%s</b><span>%s</span></span><span class="nansa" aria-hidden="true"></span>%s</li>'
-                  % (' ple' if i in c['actiu'] else '', t, d, '<span class="mono avis">Amb presentació</span>' if i in c['actiu'] else '')
-                  for i, (t, d) in enumerate(c['blocs']))
+    cal = ''.join('<li class="calaix%s"><span class="porta-eti"><b>%s</b><span>%s</span></span><span class="nansa" aria-hidden="true"></span>%s%s</li>'
+                  % (' ple' if i in c['actiu'] else '', b['titol'], b['desc'], unitats(b),
+                     '<span class="mono avis">Amb presentació</span>' if i in c['actiu'] else '')
+                  for i, b in enumerate(c['blocs']))
     pres = ''.join(ordre(p, '%03d' % p['n']) for p in c['presentacions']) or ordre_aviat(c)
     cos = '''<section class="cap-pag"><div class="sec">
   <span class="mono eti">%s · %s</span>
@@ -117,6 +118,20 @@ def curs(slug):
     return shell(slug + '.html', c['nom'], cos)
 
 
+def guia():
+    secs = ''.join('<section class="sec g-sec" id="%s"><h2><span class="mono">%02d</span>%s</h2><div class="g-full">%s</div></section>'
+                   % (s['id'], i + 1, s['titol'], guia_cos(s)) for i, s in enumerate(GUIA))
+    cos = '''<section class="cap-pag"><div class="sec">
+  <span class="mono eti">Normes del taller</span>
+  <h1>Guia de l'assignatura</h1>
+  <p class="lead">%s</p>
+  %s
+</div></section>
+<div class="perill" aria-hidden="true"></div>
+%s''' % (GUIA_INTRO, guia_index(), secs)
+    return shell('guia.html', "Guia de l'assignatura", cos)
+
+
 def render():
     return {'index.html': portada(), 'presentacions.html': presentacions(),
-            '1r-bat.html': curs('1r-bat'), '2n-bat.html': curs('2n-bat')}
+            '1r-bat.html': curs('1r-bat'), '2n-bat.html': curs('2n-bat'), 'guia.html': guia()}

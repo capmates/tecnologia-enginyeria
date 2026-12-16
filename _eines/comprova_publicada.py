@@ -7,7 +7,7 @@ sys.path.insert(0, AQUI)
 from comu import ARREL, DISSENYS, PAGINES  # noqa: E402
 
 B = 'https://capmates.github.io/tecnologia-enginyeria/'
-urls = ['', '?disseny=e', '?disseny=f2', '1r-bat.html', '2n-bat.html', 'presentacions/index.html',
+urls = ['', '?disseny=e', '?disseny=f2', '1r-bat.html', '2n-bat.html', 'guia.html', 'presentacions/index.html',
         'comu/selector.css', 'comu/selector.js', 'fonts/fonts.css']
 with open(os.path.join(ARREL, 'presentacions', 'presentacions.json'), encoding='utf-8') as f:
     urls += ['presentacions/' + p['fitxer'] for p in json.load(f)]

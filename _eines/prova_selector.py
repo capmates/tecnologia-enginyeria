@@ -66,6 +66,14 @@ with sync_playwright() as p:
     comprova('la tria de F2 es manté', rel(), 'f2/2n-bat.html')
     comprova('F2 té totes les opcions a la barra', pg.eval_on_selector_all('#sd .sd-op', 'e => e.map(x => x.dataset.d).join(" ")'),
              'basic a b c d e f f2')
+    # pàgina de la guia: al menú de tots els dissenys, el selector hi conserva l'ancoratge i l'arrel hi redirigeix
+    for d in ('basic', 'a', 'b', 'c', 'd', 'e', 'f', 'f2'):
+        pg.goto(B + d + '/index.html'); pg.click('nav.menu a[href="guia.html"]'); pg.wait_for_url('**/%s/guia.html' % d)
+        comprova('menú → guia (%s)' % d, rel(), '%s/guia.html' % d)
+    pg.goto(B + 'basic/guia.html#pau'); pg.click('#sd a[data-d="c"]'); pg.wait_for_url('**/c/guia.html*')
+    comprova('guia: canvi de disseny amb ancoratge', rel(), 'c/guia.html#pau')
+    pg.goto(B + 'guia.html'); pg.wait_for_url('**/c/guia.html')
+    comprova('URL de l\'arrel guia.html', rel(), 'c/guia.html')
     comprova('errors de JavaScript', errs, [])
     b.close()
 srv.shutdown()

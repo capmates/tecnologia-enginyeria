@@ -7,7 +7,7 @@ Reutilitza el disseny F tal qual (`d_f.py` i `f/estil.css`) i només hi afegeix:
   `data-curs` als elements que F ja marca com a «actius» per la darrera presentació) i una llegenda discreta.
 """
 import d_f
-from comu import CA, CURSOS
+from comu import CA, CURSOS, N_AMBITS
 
 CSS_F = '<link rel="stylesheet" href="estil.css">'
 CSS_F2 = '<link rel="stylesheet" href="../f/estil.css">\n<link rel="stylesheet" href="estil.css">'
@@ -27,8 +27,9 @@ def retoca(html, pagina):
     # del seu curs (les targetes, fitxes i files ja porten data-curs o l'enllaç al curs)
     html = html.replace('<li class="vermell">', '<li class="vermell" data-curs="%s">' % CA['slug'])
     html = html.replace('<tr class="act">', '<tr class="act" data-curs="%s">' % CA['slug'])
-    return html.replace('<p class="mono peu-mod">Fig. 0 · Vuit àmbits. En vermell, el de la darrera presentació.</p>',
-                        '<p class="mono peu-mod">Fig. 0 · Vuit àmbits. En color, el de la darrera presentació.</p>' + llegenda())
+    peu = 'Fig. 0 · %s àmbits. En %%s, el de la darrera presentació.' % N_AMBITS.capitalize()
+    return html.replace('<p class="mono peu-mod">%s</p>' % (peu % 'vermell'),
+                        '<p class="mono peu-mod">%s</p>' % (peu % 'color') + llegenda())
 
 
 def render():

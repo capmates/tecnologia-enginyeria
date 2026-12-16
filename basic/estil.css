@@ -105,7 +105,7 @@ a:hover .fl{transform:translateX(3px)}
   white-space:nowrap;background:var(--fons2);color:var(--soft);border:1px solid var(--vora)}
 .eti-2n-bat{background:var(--acc-suau);color:var(--acc-fosc);border-color:transparent}
 
-.ambits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:40px 32px}
+.ambits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:40px 32px}
 .ambits li{display:flex;align-items:flex-start}
 .amb-ic{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin-right:16px;
   border-radius:8px;background:var(--fons);border:1px solid var(--vora);color:var(--acc)}
@@ -203,3 +203,60 @@ a:hover .fl{transform:translateX(3px)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fl,.boto,.curs{transition:none}}
 @media print{.cap .menu,.filtre,.salta{display:none}.sec{padding:24px 0}}
+
+/* ---- Unitats dels blocs i guia de l'assignatura (comu.unitats, guia_txt.py) ---- */
+.unitats{list-style:none;margin:12px 0 0;padding:0}
+.unitats li{display:flex;align-items:baseline;padding:6px 0;line-height:1.35}
+.unitats .u-num{flex:0 0 auto;min-width:46px;margin-right:8px}
+.g-index{display:flex;flex-wrap:wrap;margin:22px 0 0}
+.g-index a{margin:0 10px 10px 0}
+.guia{max-width:900px}
+.g-h{margin:34px 0 12px}
+.guia>.g-h:first-child{margin-top:0}
+.g-p{margin:0 0 14px}
+.g-llista{margin:0 0 16px;padding-left:22px}
+.g-llista li{margin:4px 0;list-style:disc outside}
+.g-passos{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-gap:12px}
+.g-passos li{display:flex;align-items:flex-start;padding:14px 16px}
+.g-n{flex:0 0 auto;display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;margin-right:14px;border-radius:50%;font-weight:700;font-size:15px}
+.g-passos b{display:block;margin-bottom:2px}
+.g-passos span:not(.g-n){display:block;font-size:.92em;line-height:1.45}
+.g-avis{margin:0 0 26px;padding:18px 22px 18px 22px;border-width:2px;border-style:solid;border-left-width:8px}
+.g-avis p{margin:0}
+.g-avis p+p{margin-top:6px}
+.g-avis-t{font-weight:700;font-size:1.08em;display:flex;align-items:center}
+.g-avis-i{flex:0 0 auto;display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;margin-right:10px;font-weight:800}
+.g-avis-t b{margin-right:6px}
+.g-taula-w{overflow-x:auto;margin:0 0 16px}
+.g-taula{width:100%;border-collapse:collapse}
+.g-taula th,.g-taula td{text-align:left;padding:10px 12px;vertical-align:top}
+.g-taula td:last-child{white-space:nowrap;font-weight:700}
+.g-enllacos{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-gap:12px}
+.g-enllacos li{padding:14px 16px}
+.g-enllacos a{font-weight:700}
+.g-nota{display:block;font-size:.9em;margin-top:4px;line-height:1.45}
+.g-url{display:block;font-size:12px;margin-top:6px;word-break:break-all}
+@media (max-width:700px){
+  .g-passos,.g-enllacos{grid-template-columns:1fr}
+  .g-taula th,.g-taula td{padding:8px}
+  .g-taula td:last-child{white-space:normal}
+}
+
+.unitats li{border-top:1px solid var(--vora);font-size:16px}
+.unitats .u-num{font-weight:700;font-size:14px;color:var(--acc)}
+.unitats .u-ppt a{font-weight:600}
+.g-index a{display:inline-block;padding:8px 14px;border:1px solid var(--vora2);border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;color:var(--ink)}
+.g-index a:hover{border-color:var(--acc);color:var(--acc)}
+.g-sec .sec-cap{margin-bottom:24px}
+.g-h{font-size:21px}
+.g-p,.g-llista{color:var(--soft)}
+.g-passos li,.g-enllacos li{border:1px solid var(--vora);border-radius:var(--r);background:var(--fons)}
+.g-n{background:var(--acc-suau);color:var(--acc-fosc)}
+.g-passos span:not(.g-n){color:var(--soft)}
+.g-avis{border-color:#B45309;background:#FFF7E8;color:#3B2A10;border-radius:var(--r)}
+.g-avis-i{background:#B45309;color:#fff}
+.g-taula{font-size:16px}
+.g-taula th{border-bottom:2px solid var(--ink);font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.g-taula td{border-bottom:1px solid var(--vora)}
+.g-nota{color:var(--soft)}
+.g-url{color:var(--mute)}

@@ -14,7 +14,7 @@ if '--nomes' in sys.argv:
     nomes = sys.argv[sys.argv.index('--nomes') + 1]
     args = [a for a in args if a != nomes]
 claus = args or [d[0] for d in DISSENYS]
-PAG = {'index': 'portada', 'presentacions': 'presentacions', '2n-bat': 'curs-2n', '1r-bat': 'curs-1r'}
+PAG = {'index': 'portada', 'presentacions': 'presentacions', '2n-bat': 'curs-2n', '1r-bat': 'curs-1r', 'guia': 'guia'}
 os.makedirs(CAPT, exist_ok=True)
 errors = 0
 for l in claus:

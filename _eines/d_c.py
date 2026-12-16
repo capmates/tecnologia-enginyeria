@@ -1,15 +1,15 @@
 """Disseny C · Plànol (cianotípia, quadern d'enginyeria: cotes, vistes, llista de peces i caixetí)."""
 from comu import *
 
-FULLS = {'index.html': 1, 'presentacions.html': 2, '1r-bat.html': 3, '2n-bat.html': 4}
+FULLS = {'index.html': 1, 'presentacions.html': 2, '1r-bat.html': 3, '2n-bat.html': 4, 'guia.html': 5}
 
 
 def caixeti(actual, titol):
     return ('<table class="caixeti"><tbody>'
-            '<tr><th>Centre</th><td colspan="3">%s</td><th>Full</th><td class="gran">%02d<small>/04</small></td></tr>'
+            '<tr><th>Centre</th><td colspan="3">%s</td><th>Full</th><td class="gran">%02d<small>/%02d</small></td></tr>'
             '<tr><th>Assignatura</th><td colspan="3">Tecnologia i enginyeria I i II</td><th>Escala</th><td>1:1</td></tr>'
             '<tr><th>Plànol</th><td class="titol-c">%s</td><th>Curs</th><td>%s</td><th>Format</th><td>Web</td></tr>'
-            '</tbody></table>') % (INSTITUT, FULLS[actual], titol, CURS_ESCOLAR)
+            '</tbody></table>') % (INSTITUT, FULLS[actual], len(FULLS), titol, CURS_ESCOLAR)
 
 
 def shell(actual, titol, cos, extra=''):
@@ -135,7 +135,7 @@ def portada():
 <section class="sec">
   <h2><span class="n">3</span>Llista de peces</h2>
   <p class="lead">Tecnologia i enginyeria no és només electricitat: aquests són els àmbits que componen l'assignatura.</p>
-  <div class="taula-w"><table class="peces"><thead><tr><th>Marca</th><th>Símbol</th><th>Denominació</th><th>Descripció</th></tr></thead><tbody>%s</tbody></table></div>
+  <div class="taula-w"><table class="peces"><thead><tr><th>Marca</th><th>Símbol</th><th>Denominació</th><th>Blocs</th></tr></thead><tbody>%s</tbody></table></div>
 </section>''' % (dibuix_engranatge(), vista(CURSOS['1r-bat'], 'A'), vista(CURSOS['2n-bat'], 'B'), targeta_ppt(CA, codi(CA)), files)
     return shell('index.html', 'Inici', cos)
 
@@ -159,9 +159,10 @@ def presentacions():
 def curs(slug):
     c = CURSOS[slug]
     n = len(c['presentacions'])
-    bl = ''.join('<li class="%s">%s<div><b>%s</b><span>%s</span>%s</div></li>' % (
-        'act' if i in c['actiu'] else '', globus(i + 1), t, d, '<em class="marca-r">Amb presentació</em>' if i in c['actiu'] else '')
-        for i, (t, d) in enumerate(c['blocs']))
+    bl = ''.join('<li class="%s">%s<div><b>%s</b><span>%s</span>%s%s</div></li>' % (
+        'act' if i in c['actiu'] else '', globus(b['n']), b['titol'], b['desc'], unitats(b),
+        '<em class="marca-r">Amb presentació</em>' if i in c['actiu'] else '')
+        for i, b in enumerate(c['blocs']))
     pres = ''.join(targeta_ppt(p, codi(p)) for p in c['presentacions']) or targeta_aviat(c)
     cos = '''<section class="sec cap-pag">
   <div class="cota-h" aria-hidden="true"><span>%s · %s</span></div>
@@ -181,6 +182,19 @@ def curs(slug):
     return shell(slug + '.html', c['nom'], cos)
 
 
+def guia():
+    secs = ''.join('<section class="sec g-sec" id="%s"><h2><span class="n">%d</span>%s</h2>%s</section>'
+                   % (s['id'], i + 1, s['titol'], guia_cos(s)) for i, s in enumerate(GUIA))
+    cos = '''<section class="sec cap-pag">
+  <div class="cota-h" aria-hidden="true"><span>Memòria</span></div>
+  <h1>Guia de l'assignatura</h1>
+  <p class="lead">%s</p>
+  %s
+</section>
+%s''' % (GUIA_INTRO, guia_index(), secs)
+    return shell('guia.html', 'Guia', cos)
+
+
 def render():
     return {'index.html': portada(), 'presentacions.html': presentacions(),
-            '1r-bat.html': curs('1r-bat'), '2n-bat.html': curs('2n-bat')}
+            '1r-bat.html': curs('1r-bat'), '2n-bat.html': curs('2n-bat'), 'guia.html': guia()}

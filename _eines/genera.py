@@ -1,10 +1,10 @@
 """Genera la web sencera: els 8 dissenys (basic, a … f, f2), cadascun a la seva carpeta de l'arrel, amb la barra
-selectora de disseny, i les pàgines de redirecció de l'arrel (index.html i els URL antics).
+selectora de disseny, i les pàgines de redirecció de l'arrel (index.html, guia.html i els URL antics).
 
 Ús:  python3 _eines/genera.py            (tots els dissenys)
      python3 _eines/genera.py basic a    (només aquests)
 
-Dades: presentacions/presentacions.json (l'omple afegeix.py) i _eines/comu.py.
+Dades: presentacions/presentacions.json (l'omple afegeix.py), _eines/comu.py i _eines/guia_txt.py.
 No editeu els HTML generats a mà: es sobreescriuen.
 """
 import importlib, os, re, sys
@@ -86,6 +86,7 @@ def main(claus):
     escriu(os.path.join(ARREL, 'index.html'), redireccio('index.html', '', 'Inici'))
     escriu(os.path.join(ARREL, '1r-bat.html'), redireccio('1r-bat.html', '', '1r BAT'))
     escriu(os.path.join(ARREL, '2n-bat.html'), redireccio('2n-bat.html', '', '2n BAT'))
+    escriu(os.path.join(ARREL, 'guia.html'), redireccio('guia.html', '', 'Guia'))
     escriu(os.path.join(ARREL, 'presentacions', 'index.html'), redireccio('presentacions.html', '../', 'Presentacions'))
     print('Redireccions de l\'arrel generades')
 

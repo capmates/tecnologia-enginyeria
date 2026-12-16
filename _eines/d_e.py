@@ -81,7 +81,7 @@ def portada():
   <aside class="tambe">
     <h2>També en aquest número</h2>
     %s
-    <a href="#ambits"><span class="cat">Assignatura</span><b>Vuit àmbits, una sola mirada</b><span>Molt més que electricitat.</span></a>
+    <a href="#ambits"><span class="cat">Assignatura</span><b>%s àmbits, una sola mirada</b><span>Molt més que electricitat.</span></a>
     <a href="presentacions.html"><span class="cat">Arxiu</span><b>Totes les presentacions</b><span>Per curs i per tema.</span></a>
   </aside>
 </section>
@@ -91,14 +91,15 @@ def portada():
     %s
     <li><a href="%s"><span class="pg">03</span><span class="t">%s<small>%s</small></span></a></li>
     <li><a href="presentacions.html"><span class="pg">04</span><span class="t">Arxiu de presentacions<small>Totes, per curs</small></span></a></li>
+    <li><a href="guia.html"><span class="pg">05</span><span class="t">Guia de l'assignatura<small>Metodologia, avaluació, PAU i recursos</small></span></a></li>
   </ol>
 </section>
 <section class="sec" id="ambits">
-  <h2 class="sec-tit">Vuit àmbits, una sola mirada</h2>
-  <p class="entrada"><span class="caplletra">T</span>ecnologia i enginyeria és l'assignatura on les idees es converteixen en objectes que funcionen. Al llarg de dos cursos s'hi creuen la mecànica, els materials, l'energia, l'electrònica, el control, la programació i la fabricació digital: disciplines diferents que comparteixen una manera de pensar, la de qui dissenya, calcula, prova i torna a començar.</p>
+  <h2 class="sec-tit">%s àmbits, una sola mirada</h2>
+  <p class="entrada"><span class="caplletra">T</span>ecnologia i enginyeria és l'assignatura on les idees es converteixen en objectes que funcionen. Al llarg de dos cursos s'hi creuen l'energia, l'electricitat, els materials, la mecànica, el control i la programació: disciplines diferents que comparteixen una manera de pensar, la de qui dissenya, calcula, prova i torna a començar.</p>
   <ul class="ambits">%s</ul>
 </section>''' % (len(PRESENTACIONS), edicio(), CA['curs'], CA['url'], CA['titular'], CA['entradeta'], CA['tema'], CA['diapos'], CA['url'],
-       il_fasor(), tambe(), sumari_cursos(), CA['url'], CA['titol'], CA['subtitol'][:1].upper() + CA['subtitol'][1:] or CA['resum'], amb)
+       il_fasor(), tambe(), N_AMBITS.capitalize(), sumari_cursos(), CA['url'], CA['titol'], CA['subtitol'][:1].upper() + CA['subtitol'][1:] or CA['resum'], N_AMBITS.capitalize(), amb)
     return shell('index.html', 'Inici', cos, gran=True)
 
 
@@ -116,9 +117,10 @@ def presentacions():
 def curs(slug):
     c = CURSOS[slug]
     n = len(c['presentacions'])
-    toc = ''.join('<li%s><span class="t">%s<small>%s</small></span><span class="punts" aria-hidden="true"></span><span class="pg">%s</span></li>'
-                  % (' class="act"' if i in c['actiu'] else '', t, d, 'Amb presentació' if i in c['actiu'] else '%02d' % (i + 1))
-                  for i, (t, d) in enumerate(c['blocs']))
+    toc = ''.join('<li%s><span class="t">%s<small>%s</small>%s</span><span class="punts" aria-hidden="true"></span><span class="pg">%s</span></li>'
+                  % (' class="act"' if i in c['actiu'] else '', b['titol'], b['desc'], unitats(b),
+                     'Amb presentació' if i in c['actiu'] else '%02d' % b['n'])
+                  for i, b in enumerate(c['blocs']))
     pres = ''.join(article_ppt(p) for p in c['presentacions']) or article_aviat(c)
     cos = '''<section class="sec obertura">
   <div class="roma" aria-hidden="true">%s</div>
@@ -141,6 +143,19 @@ def curs(slug):
     return shell(slug + '.html', c['nom'], cos)
 
 
+def guia():
+    secs = ''.join('<section class="sec g-sec" id="%s"><h2 class="sec-tit">%s</h2>%s</section>'
+                   % (s['id'], s['titol'], guia_cos(s)) for s in GUIA)
+    cos = '''<section class="sec cap-pag">
+  <span class="cat">Manual de l'alumne</span>
+  <h1>Guia de <em>l'assignatura</em></h1>
+  <p class="deck">%s</p>
+  %s
+</section>
+%s''' % (GUIA_INTRO, guia_index(), secs)
+    return shell('guia.html', "Guia de l'assignatura", cos)
+
+
 def render():
     return {'index.html': portada(), 'presentacions.html': presentacions(),
-            '1r-bat.html': curs('1r-bat'), '2n-bat.html': curs('2n-bat')}
+            '1r-bat.html': curs('1r-bat'), '2n-bat.html': curs('2n-bat'), 'guia.html': guia()}
