@@ -24,15 +24,11 @@ python3 afegeix.py FITXER.html --titol "Títol" --curs "2n BAT" --tema "Tema" [-
   `afegeix.py` (contingut) i `css/estil.css` (estil).
 - Després, revisa el resultat obrint `index.html` al navegador i fes el commit.
 
-## Com es publicarà a GitHub Pages
-
-(Encara no és publicada: ara només es prova en local.)
-
-1. Crear un repositori al compte de GitHub i pujar-hi la branca `main`.
-2. Al repositori: *Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)`*.
-3. La web quedarà a `https://<compte>.github.io/<repositori>/`. Tots els enllaços són relatius,
-   així que funciona igual en una subcarpeta.
-4. Per actualitzar-la: afegir la presentació amb `afegeix.py`, fer commit i push.
+## Publicació
+La web és pública a **https://capmates.github.io/tecnologia-enginyeria/**
+(repositori `capmates/tecnologia-enginyeria`, GitHub Pages des de `main` / arrel).
+Per actualitzar-la: `afegeix.py`, revisar, `git add -A && git commit -m "..." && git push`.
+GitHub Pages la torna a publicar en 1–2 minuts.
 
 ## Estructura
 
