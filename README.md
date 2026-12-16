@@ -61,6 +61,7 @@ _eines/                                   generador (no es publica: Jekyll ignor
   d_<x>.py       plantilla de cada disseny
   comprova.py    dept-captura de totes les pàgines (escriptori i mòbil) → captures/
   prova_selector.py  prova automàtica del selector (canvis de disseny, redireccions, ?disseny=)
+  comprova_publicada.py  després del push: totes les pàgines publicades donen 200
   miniatures.py  captures a 1280×720 i 1920×1080 (pissarra)
   fonts.py       baixa les tipografies a fonts/
   DISSENYS.md    fitxa de cada disseny (per reaprofitar-los)
